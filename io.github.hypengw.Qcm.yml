@@ -1,10 +1,9 @@
 app-id: io.github.hypengw.Qcm
-runtime: org.kde.Platform
-runtime-version: '6.11'
-sdk: org.kde.Sdk
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.llvm22
-  - org.freedesktop.Sdk.Extension.rust-stable
 command: qcm
 finish-args:
   - --socket=fallback-x11
@@ -46,30 +45,19 @@ modules:
     cleanup:
       - '*'
 
-  - name: qt6-grpc
-    buildsystem: cmake-ninja
-    post-install:
-      - ln -s /app/lib/*-linux-gnu/*.so* /app/lib/
-    sources:
-      - type: git
-        url: https://github.com/qt/qtgrpc.git
-        tag: v6.11.1
-        commit: 246eb3e3f33bde5ae90bcc8fc1ee54b9381fc60a
-
-  - name: spirv-tools
-    buildsystem: cmake-ninja
-    sources:
-      - type: git
-        url: https://github.com/KhronosGroup/SPIRV-Tools.git
-        tag: v2025.4
-        commit: 7f2d9ee926f98fc77a3ed1e1e0f113b8c9c49458
-      - type: git
-        url: https://github.com/KhronosGroup/SPIRV-Headers.git
-        tag: vulkan-sdk-1.4.335.0
-        commit: b824a462d4256d720bebb40e78b9eb8f78bbb305
-        dest: external/spirv-headers
-    cleanup:
-      - '*'
+#  - name: spirv-tools
+#    buildsystem: cmake-ninja
+#    sources:
+#      - type: git
+#        url: https://github.com/KhronosGroup/SPIRV-Tools.git
+#        tag: v2026.5
+#        commit: 340b4c41f92610d914abbf3754ba2354856a580f
+#      - type: git
+#        url: https://github.com/KhronosGroup/SPIRV-Headers.git
+#        commit: fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+#        dest: external/spirv-headers
+#    cleanup:
+#      - '*'
 
   - name: lito
     buildsystem: simple
@@ -77,8 +65,8 @@ modules:
       - cp -a bin share /app/
     sources:
       - type: archive
-        url: https://github.com/litocpp/lito/releases/download/v0.8.17/lito-v0.8.17-linux-x86_64.tar.gz
-        sha256: 7ae40f7eb78a67a7775d5bb2dafe24cae540caed6b2649e9b8d6e4a6105af478
+        url: https://github.com/litocpp/lito/releases/download/v0.8.19/lito-v0.8.19-linux-x86_64.tar.gz
+        sha256: 1f06fd29ad10e0be282094208ce35977cb9908c0620b10f7f870e4c14a6f8793
         only-arches:
           - x86_64
         x-checker-data:
@@ -89,8 +77,8 @@ modules:
           url-query: '"https://github.com/litocpp/lito/releases/download/v" + $version
             + "/lito-v" + $version + "-linux-x86_64.tar.gz"'
       - type: archive
-        url: https://github.com/litocpp/lito/releases/download/v0.8.17/lito-v0.8.17-linux-aarch64.tar.gz
-        sha256: c5e8100791258a904c81750dd0d666c7af6413ab74da1f84f7955c4fdf680be4
+        url: https://github.com/litocpp/lito/releases/download/v0.8.19/lito-v0.8.19-linux-aarch64.tar.gz
+        sha256: be535fd47303317bdfb0d724998ac495166ca16a0f9eb451a897027f3b2a3950
         only-arches:
           - aarch64
         x-checker-data:
@@ -132,18 +120,16 @@ modules:
   - name: Qcm
     buildsystem: simple
     build-options:
-      append-path: /usr/lib/sdk/llvm22/bin:/usr/lib/sdk/rust-stable/bin
+      append-path: /usr/lib/sdk/llvm22/bin
       prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
-      env:
-        CARGO_HOME: /run/build/Qcm/cargo
     build-commands:
-      - lito install --profile relwithdebinfo --prefix /app --source-bundle .lito/source-bundle
+      - lito install --profile flatpak --prefix /app --source-bundle .lito/source-bundle
         --offline
     sources:
       - type: git
         url: https://github.com/hypengw/Qcm.git
-        tag: v1.5.0
-        commit: 8fd6145c1f27a2d3a391cd255faf68385c451a3a
+        tag: v1.5.1
+        commit: 68056fe6f32ab7c9273c416a17a4d049d289c42c
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -158,8 +144,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/hypengw/qcm-ncm-plugin.git
-        tag: v0.1.2
-        commit: 11a6549fce914aa6c786491f2c8d3df87ff5b090
+        tag: v0.1.3
+        commit: b875639d133ba9c0abdd7e0b48628c8d9936a95f
         dest: qcm-ncm-plugin
         x-checker-data:
           type: git
